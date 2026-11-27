@@ -59,3 +59,4 @@ CE QUE J'ATTENDS DE TOI
 - Des fichiers séparés : index.html et style.css (JavaScript simple).
 - Du code commenté et facile à comprendre, avec des explications par étapes.
 - Une page qui s'adapte aussi aux petits écrans.
+- lien de la page principal: file:///C:/Users/Lenovo/OneDrive/Desktop/projet/index.html
