@@ -4,6 +4,8 @@
     "capitale": "Paris",
     "langue": "Français",
     "monnaie": "Euro",
+    "lat": 46.6,
+    "lng": 2.4,
     "hotels": [],
     "restos": [],
     "avis": []
@@ -13,6 +15,8 @@
     "capitale": "Canberra",
     "langue": "Anglais",
     "monnaie": "Dollar australien",
+    "lat": -25.3,
+    "lng": 133.8,
     "hotels": [],
     "restos": [],
     "avis": []
@@ -22,6 +26,8 @@
     "capitale": "Ottawa",
     "langue": "Anglais et français",
     "monnaie": "Dollar canadien",
+    "lat": 56.1,
+    "lng": -106.3,
     "hotels": [],
     "restos": [],
     "avis": []
@@ -31,6 +37,8 @@
     "capitale": "Tokyo",
     "langue": "Japonais",
     "monnaie": "Yen",
+    "lat": 36.2,
+    "lng": 138.3,
     "hotels": [],
     "restos": [],
     "avis": []

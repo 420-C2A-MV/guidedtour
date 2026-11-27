@@ -1,13 +1,26 @@
 const URL_PAYS = 'https://raw.githubusercontent.com/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson';
 
 const fiche = document.getElementById('fiche');
+const champRecherche = document.getElementById('recherche');
+const listePays = document.getElementById('liste-pays');
 let donneesPays = {};
+let paysSurvole = null;
 
-// Charge les infos des pays depuis notre fichier
+// Enlève les accents et les majuscules pour comparer
+function sansAccents(texte) {
+  return texte.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+// Charge les infos des pays et remplit les suggestions de la barre de recherche
 fetch('data/pays.json')
   .then(reponse => reponse.json())
   .then(donnees => {
     donneesPays = donnees;
+    for (const code in donneesPays) {
+      const option = document.createElement('option');
+      option.value = donneesPays[code].nom;
+      listePays.appendChild(option);
+    }
   });
 
 // Affiche la fiche d'un pays
@@ -43,9 +56,18 @@ fetch(URL_PAYS)
   .then(pays => {
     monGlobe
       .polygonsData(pays.features)
-      .polygonCapColor(() => 'rgba(200, 200, 200, 0.3)')
+      .polygonAltitude(p => (p === paysSurvole ? 0.04 : 0.01))
+      .polygonCapColor(p => (p === paysSurvole ? 'rgba(74, 144, 217, 0.6)' : 'rgba(200, 200, 200, 0.15)'))
       .polygonSideColor(() => 'rgba(0, 100, 0, 0.1)')
+      .polygonStrokeColor(() => '#ffffff')
       .polygonLabel(({ properties }) => properties.ADMIN)
+      .onPolygonHover(p => {
+        paysSurvole = p;
+        // Rafraîchit l'affichage pour surligner le pays sous la souris
+        monGlobe
+          .polygonAltitude(monGlobe.polygonAltitude())
+          .polygonCapColor(monGlobe.polygonCapColor());
+      })
       .onPolygonClick(({ properties }) => {
         // Certains pays ont le code -99, on prend alors l'autre code
         let code = properties.ISO_A2;
@@ -55,3 +77,27 @@ fetch(URL_PAYS)
         afficherFiche(code, properties.ADMIN);
       });
   });
+
+// Barre de recherche : s'active avec Entrée ou en choisissant une suggestion
+champRecherche.addEventListener('change', () => {
+  const recherche = sansAccents(champRecherche.value);
+  if (recherche === '') {
+    return;
+  }
+
+  let codeTrouve = null;
+  for (const code in donneesPays) {
+    if (sansAccents(donneesPays[code].nom) === recherche) {
+      codeTrouve = code;
+    }
+  }
+
+  if (codeTrouve) {
+const pays = donneesPays[codeTrouve];
+    afficherFiche(codeTrouve, pays.nom);
+    monGlobe.pointOfView({ lat: pays.lat, lng: pays.lng, altitude: 1.8 }, 1000);
+  } else {
+    fiche.innerHTML = '<h2>Pays introuvable</h2><p>Essaie un autre nom.</p>';
+    fiche.classList.add('visible');
+  }
+});
