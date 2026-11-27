@@ -1,0 +1,138 @@
+/* ---------- Base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  background: #0b2a4a url("images/fond.png") center / cover no-repeat fixed;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* ---------- Scène centrée ---------- */
+.scene {
+  --S: min(92vmin, 600px);          /* taille de l'anneau */
+  --logo-w: calc(var(--S) * 0.42);  /* largeur du logo */
+  --logo-h: calc(var(--logo-w) * 73 / 180);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Logo au centre ---------- */
+.logo-btn {
+  position: relative;
+  z-index: 3;
+  grid-area: 1 / 1;
+  width: var(--logo-w);
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform .25s ease, filter .25s ease;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .45));
+}
+.logo-btn img { display: block; width: 100%; height: auto; }
+.logo-btn:hover { transform: scale(1.05); }
+
+/* ---------- Texte + flèche ---------- */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(50% + var(--logo-h) / 2 + 10px);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  font-size: clamp(16px, 2.4vmin, 22px);
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .7);
+  white-space: nowrap;
+  transition: opacity .4s ease;
+  pointer-events: none;
+}
+.hint svg {
+  width: 26px;
+  height: 40px;
+  margin-top: 4px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .6));
+  animation: bounce 1.2s ease-in-out infinite;
+}
+.hint.hidden { opacity: 0; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+/* ---------- Anneau ---------- */
+.ring-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--S);
+  height: var(--S);
+  margin: calc(var(--S) / -2) 0 0 calc(var(--S) / -2);
+  z-index: 2;
+  opacity: 0;
+  transform: scale(.3);
+  pointer-events: none;                 /* non cliquable tant qu'il est caché */
+  transition: opacity .6s ease, transform .6s cubic-bezier(.2, .9, .3, 1.2);
+}
+.ring-wrap.visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: spin 20s linear infinite;  /* rotation autour du logo */
+}
+.ring.paused { animation-play-state: paused; }   /* arrêt au survol */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Les 4 segments ---------- */
+.seg { cursor: pointer; outline: none; }
+
+.seg-shape {
+  fill: #0b2a4a;
+  stroke: rgba(255, 255, 255, .15);
+  stroke-width: 1;
+  transition: fill .2s ease;
+}
+.seg:hover .seg-shape,
+.seg:focus .seg-shape { fill: #0a7fd4; }
+
+/* Les mots restent droits (horizontaux) pendant que l'anneau tourne :
+   on les fait tourner en sens inverse, à la même vitesse. */
+.label {
+  fill: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;               /* contour sombre = lecture facile */
+  stroke: #0b2a4a;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin-inverse 20s linear infinite;
+}
+.ring.paused .label { animation-play-state: paused; }
+
+@keyframes spin-inverse { to { transform: rotate(-360deg); } }
