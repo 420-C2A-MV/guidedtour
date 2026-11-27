@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuidedTour</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>GuidedTour</h1>
+    <input type="text" id="recherche" list="liste-pays" placeholder="Rechercher un pays...">
+    <datalist id="liste-pays"></datalist>
+  </header>
+
+  <main>
+    <div id="globe"></div>
+  </main>
+
+  <div id="fiche"></div>
+
+  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="js/globe.js"></script>
+</body>
+</html>

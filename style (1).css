@@ -1,0 +1,47 @@
+body {
+  margin: 0;
+  background-color: #000;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+header {
+  text-align: center;
+  padding: 10px;
+}
+
+#globe {
+  width: 100%;
+  height: 80vh;
+}
+
+#recherche {
+  width: 280px;
+  padding: 8px 14px;
+  font-size: 16px;
+  border-radius: 20px;
+  border: 1px solid #4a90d9;
+  background-color: #111;
+  color: white;
+}
+
+#fiche {
+  position: fixed;
+  top: 140px;
+  right: 20px;
+  width: 280px;
+  padding: 16px;
+  background-color: rgba(20, 20, 40, 0.9);
+  border: 1px solid #4a90d9;
+  border-radius: 8px;
+  display: none;
+}
+
+#fiche.visible {
+  display: block;
+}
+
+#fiche h2 {
+  margin-top: 0;
+}
