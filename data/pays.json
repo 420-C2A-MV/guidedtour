@@ -7,5 +7,32 @@
     "hotels": [],
     "restos": [],
     "avis": []
+  },
+  "AU": {
+    "nom": "Australie",
+    "capitale": "Canberra",
+    "langue": "Anglais",
+    "monnaie": "Dollar australien",
+    "hotels": [],
+    "restos": [],
+    "avis": []
+  },
+  "CA": {
+    "nom": "Canada",
+    "capitale": "Ottawa",
+    "langue": "Anglais et français",
+    "monnaie": "Dollar canadien",
+    "hotels": [],
+    "restos": [],
+    "avis": []
+  },
+  "JP": {
+    "nom": "Japon",
+    "capitale": "Tokyo",
+    "langue": "Japonais",
+    "monnaie": "Yen",
+    "hotels": [],
+    "restos": [],
+    "avis": []
   }
 }
