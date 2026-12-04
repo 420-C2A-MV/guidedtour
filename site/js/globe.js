@@ -55,16 +55,19 @@ function ecrire(cle, valeur) {
   }
 }
 
-// Code à 2 lettres d'un pays (certains ont -99, on prend alors l'autre code)
+// Code à 2 lettres d'un pays. Dans la carte, certains pays (ex. France) ont -99 :
+// on essaie alors les autres codes. La Norvège n'en a aucun, on la règle à la main.
 function codeDuPays(forme) {
-  let code = forme.properties.ISO_A2;
-  if (code === '-99') {
-    code = forme.properties.ISO_A2_EH;
+  const p = forme.properties;
+  for (const code of [p.ISO_A2, p.ISO_A2_EH, p.WB_A2]) {
+    if (code && code !== '-99') {
+      return code;
+    }
   }
-  if (code === '-99') {
-    code = forme.properties.ADMIN;
+  if (p.ADMIN === 'Norway') {
+    return 'NO';
   }
-  return code;
+  return p.ADMIN;
 }
 
 // Nom en français si on l'a dans pays.json, sinon le nom anglais
@@ -116,7 +119,11 @@ window.addEventListener('resize', ajusterTaille);
 function couleurPays(forme) {
   if (forme === paysSelectionne) return 'rgba(255, 170, 60, 0.75)';
   if (forme === paysSurvole) return 'rgba(74, 144, 217, 0.6)';
-  if (donneesPays[codeDuPays(forme)]) return 'rgba(74, 144, 217, 0.3)';
+  // En bleu : les pays qui ont des hôtels ou des restos (fiche complète)
+  const pays = donneesPays[codeDuPays(forme)];
+  if (pays && ((pays.hotels && pays.hotels.length) || (pays.restos && pays.restos.length))) {
+    return 'rgba(74, 144, 217, 0.3)';
+  }
   return 'rgba(200, 200, 200, 0.15)';
 }
 
@@ -171,7 +178,8 @@ function sectionLieux(liste) {
     </li>
   `).join('');
 
-  return `<ul class="liste">${elements}</ul>`;
+  return `<ul class="liste">${elements}</ul>
+    <p class="petit">Prix indicatifs : vérifie les tarifs et les horaires avant de réserver.</p>`;
 }
 
 // Avis de pays.json + avis laissés par les visiteurs sur cet ordinateur
