@@ -230,6 +230,18 @@ main {
   font-size: 14px;
 }
 
+/* Boutons de recherche (pays sans sélection d'hôtels ou de restos) */
+.liens-recherche {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.liens-recherche .bouton {
+  text-align: center;
+  font-size: 14px;
+}
+
 /* Formulaire d'avis */
 #form-avis {
   display: flex;
