@@ -60,3 +60,26 @@ CE QUE J'ATTENDS DE TOI
 - Du code commenté et facile à comprendre, avec des explications par étapes.
 - Une page qui s'adapte aussi aux petits écrans.
 - lien de la page principal: file:///C:/Users/Lenovo/OneDrive/Desktop/projet/index.html
+
+
+## Organisation des dossiers
+
+```
+guidedtour/
+├── maquette-figma/        ← page d'accueil faite à partir du Figma (Zak)
+│   ├── index.html         logo au centre + anneau qui tourne (recherche | avis | hotels | billets)
+│   ├── style.css
+│   └── images/
+│       ├── fond.png
+│       └── logo.png
+├── site/                  ← partie du site déjà codée (globe 3D)
+│   ├── recherche.html     globe + barre de recherche + fiche pays
+│   ├── css/style.css
+│   ├── js/globe.js
+│   └── data/pays.json
+└── README.md
+```
+
+- Pour voir l'accueil : ouvrir `maquette-figma/index.html`.
+- Le bouton « recherche » de l'anneau mène à `site/recherche.html` (le globe).
+- Les pages `avis.html`, `hotels.html` et `billets.html` ne sont pas encore créées (issues #15, #16, #17).
