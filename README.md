@@ -75,11 +75,25 @@ guidedtour/
 ├── site/                  ← partie du site déjà codée (globe 3D)
 │   ├── recherche.html     globe + barre de recherche + fiche pays
 │   ├── css/style.css
-│   ├── js/globe.js
+│   ├── js/globe.js        globe, fiche en onglets, avis, favoris
+│   ├── js/menu.js         menu latéral (logo + anneau)
+│   ├── images/logo.png
 │   └── data/pays.json
 └── README.md
 ```
 
-- Pour voir l'accueil : ouvrir `maquette-figma/index.html`.
-- Le bouton « recherche » de l'anneau mène à `site/recherche.html` (le globe).
-- Les pages `avis.html`, `hotels.html` et `billets.html` ne sont pas encore créées (issues #15, #16, #17).
+- Pour voir l'accueil de Zak : ouvrir `maquette-figma/index.html`.
+- Le site complet : ouvrir `site/recherche.html` avec **Live Server** (clic droit → Open with Live Server).
+
+### Ce que fait le site (`site/`)
+
+- Menu à gauche (logo + anneau de la maquette, aux couleurs du site) : « recherche » place le curseur dans la barre ; « hotels », « avis » et « billets » ouvrent l'onglet correspondant de la fiche du pays choisi
+- Globe 3D qui tourne tout seul et s'arrête quand une fiche est ouverte
+- Survol d'un pays : il se soulève et change de couleur ; les pays qui ont une fiche complète sont en bleu
+- Clic ou recherche (nom en français ou en anglais, avec suggestions) : le globe tourne vers le pays et la fiche s'ouvre
+- Bouton « Surprends-moi » : un pays au hasard
+- Fiche en onglets : Infos, Hôtels, Restos, Avis, Vols
+- Avis avec note moyenne et formulaire (enregistré dans le navigateur)
+- Lien Google Flights vers la capitale du pays
+- Favoris (étoile dans la fiche), affichés sous la barre de recherche
+- Fermeture avec ✕ ou Échap ; affichage adapté au téléphone
