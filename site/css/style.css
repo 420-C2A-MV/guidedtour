@@ -1,9 +1,27 @@
+/* =========================================================
+   Guidetour – page recherche (globe + menu latéral)
+   Les couleurs du site sont regroupées ici pour les changer facilement.
+   ========================================================= */
+:root {
+  --fond: #000;                        /* fond du site */
+  --panneau: rgba(20, 20, 40, 0.9);    /* fond des panneaux (menu, fiche) */
+  --accent: #4a90d9;                   /* bleu du site (bordures, survol) */
+  --texte: #fff;
+  --largeur-menu: 300px;
+}
+
+* { box-sizing: border-box; }
+
+/* ---------- Base ---------- */
 body {
   margin: 0;
-  background-color: #000;
-  color: white;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--fond);
+  color: var(--texte);
   font-family: Arial, sans-serif;
-  overflow-x: hidden;
+  overflow: hidden;
 }
 
 header {
@@ -11,37 +29,213 @@ header {
   padding: 10px;
 }
 
-#globe {
-  width: 100%;
-  height: 80vh;
-}
+header h1 { margin: 0 0 8px; }
 
 #recherche {
   width: 280px;
   padding: 8px 14px;
   font-size: 16px;
   border-radius: 20px;
-  border: 1px solid #4a90d9;
+  border: 1px solid var(--accent);
   background-color: #111;
-  color: white;
+  color: var(--texte);
 }
 
+/* ---------- Mise en page : menu à gauche, globe à droite ---------- */
+.mise-en-page {
+  flex: 1;
+  display: flex;
+  min-height: 0; /* permet au globe de prendre la hauteur restante */
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+#globe {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Fiche pays (inchangée, couleurs en variables) ---------- */
 #fiche {
   position: fixed;
   top: 140px;
   right: 20px;
   width: 280px;
   padding: 16px;
-  background-color: rgba(20, 20, 40, 0.9);
-  border: 1px solid #4a90d9;
+  background-color: var(--panneau);
+  border: 1px solid var(--accent);
   border-radius: 8px;
   display: none;
 }
 
-#fiche.visible {
-  display: block;
+#fiche.visible { display: block; }
+#fiche h2 { margin-top: 0; }
+
+/* =========================================================
+   MENU LATÉRAL (adapté de la maquette Figma)
+   ========================================================= */
+#menu-lateral {
+  width: var(--largeur-menu);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  background-color: var(--panneau);
+  border-right: 1px solid var(--accent);
 }
 
-#fiche h2 {
-  margin-top: 0;
+.slogan {
+  margin: 0;
+  color: var(--accent);
+  font-style: italic;
+}
+
+/* ---------- Texte + flèche qui rebondit ---------- */
+.hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 16px;
+  font-weight: bold;
+  transition: opacity .4s ease;
+}
+
+.hint svg {
+  width: 20px;
+  height: 32px;
+  margin-top: 4px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: rebond 1.2s ease-in-out infinite;
+}
+
+.hint.hidden { opacity: 0; }
+
+@keyframes rebond {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+/* ---------- Zone carrée : anneau + logo superposés ---------- */
+.zone-anneau {
+  --S: 260px; /* taille de l'anneau */
+  position: relative;
+  width: var(--S);
+  height: var(--S);
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Logo au centre ---------- */
+.logo-btn {
+  position: relative;
+  z-index: 2;
+  width: calc(var(--S) * 0.42);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: transform .25s ease;
+}
+
+.logo-btn img { display: block; width: 100%; height: auto; }
+.logo-btn:hover { transform: scale(1.05); }
+
+/* ---------- Anneau ---------- */
+.ring-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transform: scale(.3);
+  pointer-events: none; /* pas cliquable tant qu'il est caché */
+  transition: opacity .6s ease, transform .6s cubic-bezier(.2, .9, .3, 1.2);
+}
+
+.ring-wrap.visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.ring {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: tourner 20s linear infinite;
+}
+
+/* Arrêt de l'anneau (et des mots) quand la souris est sur une partie */
+.ring.paused,
+.ring.paused .label { animation-play-state: paused; }
+
+@keyframes tourner { to { transform: rotate(360deg); } }
+
+/* ---------- Les 4 parties : style du site ---------- */
+.seg { cursor: pointer; outline: none; }
+
+.seg-shape {
+  fill: #111;
+  stroke: var(--accent);
+  stroke-width: 2;
+  transition: fill .2s ease;
+}
+
+.seg:hover .seg-shape,
+.seg:focus .seg-shape { fill: var(--accent); }
+
+/* Les mots restent droits : ils tournent en sens inverse de l'anneau */
+.label {
+  fill: var(--texte);
+  font-family: Arial, sans-serif;
+  font-size: 32px; /* le SVG est réduit dans le menu, donc police plus grande */
+  font-weight: bold;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tourner-inverse 20s linear infinite;
+}
+
+@keyframes tourner-inverse { to { transform: rotate(-360deg); } }
+
+/* =========================================================
+   PETITS ÉCRANS : le menu passe au-dessus du globe
+   ========================================================= */
+@media (max-width: 700px) {
+  body { height: auto; overflow: auto; }
+
+  .mise-en-page { flex-direction: column; }
+
+  #menu-lateral {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  .zone-anneau { --S: 220px; }
+
+  main { height: 70vh; }
+
+  #recherche { width: 90%; }
+
+  /* La fiche s'affiche en bas de l'écran */
+  #fiche {
+    top: auto;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
 }
