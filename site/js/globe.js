@@ -3,6 +3,7 @@ const URL_PAYS = 'https://raw.githubusercontent.com/vasturiano/globe.gl/master/e
 const fiche = document.getElementById('fiche');
 const champRecherche = document.getElementById('recherche');
 const listePays = document.getElementById('liste-pays');
+const zoneGlobe = document.getElementById('globe');
 let donneesPays = {};
 let paysSurvole = null;
 
@@ -49,7 +50,15 @@ function afficherFiche(code, nomAnglais) {
 
 const monGlobe = Globe()
   .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
-  (document.getElementById('globe'));
+  (zoneGlobe);
+
+// NOUVEAU : le globe prend la taille de sa zone (et non de toute la fenêtre),
+// pour laisser la place au menu latéral. On recalcule quand la fenêtre change.
+function ajusterTailleGlobe() {
+  monGlobe.width(zoneGlobe.clientWidth).height(zoneGlobe.clientHeight);
+}
+ajusterTailleGlobe();
+window.addEventListener('resize', ajusterTailleGlobe);
 
 fetch(URL_PAYS)
   .then(reponse => reponse.json())
@@ -93,7 +102,7 @@ champRecherche.addEventListener('change', () => {
   }
 
   if (codeTrouve) {
-const pays = donneesPays[codeTrouve];
+    const pays = donneesPays[codeTrouve];
     afficherFiche(codeTrouve, pays.nom);
     monGlobe.pointOfView({ lat: pays.lat, lng: pays.lng, altitude: 1.8 }, 1000);
   } else {
