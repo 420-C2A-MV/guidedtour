@@ -163,10 +163,44 @@ function lienCarte(nom, ville) {
   return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(nom + ' ' + ville);
 }
 
+// Ville où chercher : la capitale (sans les précisions entre parenthèses)
+function villeDuPays(pays, nom) {
+  if (!pays || !pays.capitale || pays.capitale === '—') {
+    return null;
+  }
+  return pays.capitale.split(' (')[0].split(',')[0].trim() + ', ' + nom;
+}
+
+// Boutons de recherche quand on n'a pas encore de sélection pour ce pays
+function liensDeRecherche(type, ville) {
+  if (!ville) {
+    return '<p class="vide">Pas d\'hébergement ni de restaurant à proposer ici.</p>';
+  }
+  const carte = texte => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(texte + ' ' + ville);
+  const liens = type === 'hotels'
+    ? [
+        ['🛏 Auberges de jeunesse', carte('auberge de jeunesse')],
+        ['🏨 Hôtels pas chers', carte('hôtel pas cher')],
+        ['🔎 Chercher sur Booking', 'https://www.booking.com/searchresults.html?ss=' + encodeURIComponent(ville)]
+      ]
+    : [
+        ['🍜 Restos pas chers', carte('restaurant pas cher')],
+        ['🌮 Cuisine de rue', carte('street food')],
+        ['☕ Cafés', carte('café')]
+      ];
+
+  return `
+    <p class="vide">Pas encore de sélection pour ce pays. Cherche directement à <strong>${proteger(ville)}</strong> :</p>
+    <div class="liens-recherche">
+      ${liens.map(([texte, url]) => `<a class="bouton" href="${url}" target="_blank" rel="noopener">${texte}</a>`).join('')}
+    </div>
+  `;
+}
+
 // Liste d'hôtels ou de restos
-function sectionLieux(liste) {
+function sectionLieux(liste, type, ville) {
   if (!liste || liste.length === 0) {
-    return '<p class="vide">À venir.</p>';
+    return liensDeRecherche(type, ville);
   }
 
   const elements = liste.map(lieu => `
@@ -255,8 +289,8 @@ function afficherFiche(code, nom, onglet) {
       ${ONGLETS.map(o => `<button class="onglet" data-onglet="${o.id}">${o.titre}</button>`).join('')}
     </nav>
     <section data-section="infos">${infos}</section>
-    <section data-section="hotels">${sectionLieux(pays && pays.hotels)}</section>
-    <section data-section="restos">${sectionLieux(pays && pays.restos)}</section>
+    <section data-section="hotels">${sectionLieux(pays && pays.hotels, 'hotels', villeDuPays(pays, nom))}</section>
+    <section data-section="restos">${sectionLieux(pays && pays.restos, 'restos', villeDuPays(pays, nom))}</section>
     <section data-section="avis">${sectionAvis(code, pays)}</section>
     <section data-section="vols">${sectionVols(pays ? pays.capitale : nom)}</section>
   `;
