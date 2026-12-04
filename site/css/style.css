@@ -1,3 +1,10 @@
+/* Les largeurs incluent les marges intérieures (évite que la page dépasse sur mobile) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   height: 100vh;
@@ -435,16 +442,29 @@ main {
 
   #menu-lateral {
     width: 100%;
+    gap: 6px;
+    padding: 10px;
     border-right: none;
     border-bottom: 1px solid #4a90d9;
   }
 
+  /* Anneau plus petit pour laisser de la place au globe */
   .zone-anneau {
-    --S: 220px;
+    --S: 180px;
   }
 
+  .hint svg {
+    height: 24px;
+  }
+
+  .slogan-menu {
+    display: none;
+  }
+
+  /* Le globe garde une vraie hauteur (flex: none sinon il s'écrase) */
   main {
-    height: 65vh;
+    flex: none;
+    height: 70vh;
   }
 
   .slogan,
