@@ -97,3 +97,33 @@ guidedtour/
 - Lien Google Flights vers la capitale du pays
 - Favoris (étoile dans la fiche), affichés sous la barre de recherche
 - Fermeture avec ✕ ou Échap ; affichage adapté au téléphone
+
+***Présentation powerpoint*** (Adam)
+### Démarche de conception de la présentation
+
+1. **Revoir le processus et les outils**  
+   J’ai repris les étapes du projet depuis le début afin de rafraîchir mes connaissances et de mieux comprendre les outils utilisés. Cette recherche m’a demandé beaucoup de temps.
+
+2. **Rassembler les éléments théoriques**  
+   Avec l’aide d’une intelligence artificielle, j’ai regroupé les notions théoriques pertinentes et les ai examinées une par une.
+
+3. **Organiser les sujets à traiter**  
+   J’ai ensuite structuré les différents aspects qui devaient être abordés dans la présentation afin de construire un contenu cohérent.
+
+4. **Choisir la plateforme**  
+   Après avoir préparé le contenu, j’ai réfléchi à la plateforme la mieux adaptée à sa présentation. J’ai choisi PowerPoint.
+
+5. **Recueillir un avis sur le contenu**  
+   J’ai appelé Zaki pour discuter des points théoriques et lui demander son point de vue. Sohaib et Thierry n’étaient malheureusement pas disponibles à ce moment-là.
+
+6. **Réfléchir au design**  
+   J’ai choisi une direction visuelle qui corresponde au caractère moderne de l’outil et à l’objectif de présenter le projet de manière convaincante.
+
+7. **Créer les diapositives**  
+   J’ai commencé à réaliser la présentation dans PowerPoint et j’ai donné accès au fichier à Claude pour qu’il puisse y apporter des modifications.
+
+8. **Peaufiner la présentation**  
+   Enfin, j’ai demandé à Claude de réviser le résultat, notamment la mise en page, l’alignement des éléments et les erreurs de français.
+      
+10. **Préparer le compte rendu pour la documentation de l’équipe**  
+   Avant d’ajouter mon processus à la documentation de l’équipe, j’ai demandé à ChatGPT de bien organiser les étapes de mon travail afin de les présenter de façon claire et dans le bon ordre.
