@@ -1,3 +1,9 @@
+# 🌍 Guidetour – [Voir le site en ligne](https://thierryadan.github.io/guidetour/)
+
+**Lien du site : https://thierryadan.github.io/guidetour/** (fonctionne sur ordinateur et sur téléphone)
+
+---
+
 Salut ! Voici où on en est sur le projet final (Création de contenu web).
 
 LE PROJET
